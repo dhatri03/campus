@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin & Medical Officer Command Center - CampusCare</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    
+    <!-- Top Header with Inline Heart SVG -->
+    <header class="site-header">
+      <div class="header-container">
+        <a href="index.html" class="brand-section">
+          <svg class="brand-icon-large" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="admHdrHeart" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00a8ff" />
+                <stop offset="100%" stop-color="#0066cc" />
+              </linearGradient>
+            </defs>
+            <path d="M50 14 C36 0 12 7 12 33 C12 55 50 88 50 88 C50 88 88 55 88 33 C88 7 64 0 50 14 Z" fill="url(#admHdrHeart)" />
+            <path d="M44 26 H56 V36 H66 V48 H56 V58 H44 V48 H34 V36 H44 Z" fill="#ffffff" />
+            <path d="M26 58 C33 74 67 74 74 58" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" />
+          </svg>
+          <div class="brand-text-block">
+            <h1 class="site-title-large">Campus<span class="accent">Care</span></h1>
+            <span class="site-tagline-large">Admin Medical Command</span>
+          </div>
+        </a>
+        <div class="header-actions">
+          <a href="index.html" class="nav-link-btn">← Back to Campus Portal</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="portal-page-container" style="max-width: 1260px; width: 95%; margin: 2rem auto;">
+      
+      <div class="unified-portal-card" style="padding: 2.5rem;">
+        
+        <div class="card-title-header">
+          <!-- Inline Admin Shield SVG -->
+          <svg class="card-header-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="admCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1e3799" />
+                <stop offset="100%" stop-color="#0c2461" />
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="46" fill="url(#admCardGrad)" />
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#00a8ff" stroke-width="2" stroke-dasharray="4,4" opacity="0.8" />
+            <path d="M50 20 L72 30 C72 52 50 66 50 66 C50 66 28 52 28 30 Z" fill="#ffffff" />
+            <path d="M47 34 H53 V40 H59 V46 H53 V52 H47 V46 H41 V40 H47 Z" fill="#0c2461" />
+            <rect x="35" y="70" width="30" height="10" rx="5" fill="#fbc531" />
+          </svg>
+          <div>
+            <h3>Medical Authority & Rescue Command Center</h3>
+            <p>Authorized access for Campus Doctors, First-Responders & Medical Directorate (24-Hour Active Feed)</p>
+          </div>
+        </div>
+
+        <!-- 1. AUTHENTICATION SECTION (Before Login) -->
+        <div id="adminLoginSection" style="max-width: 460px; margin: 2rem auto;">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <span class="badge-tag badge-critical" style="padding: 0.35rem 1rem; font-size: 0.8rem;">
+              Restricted Developer & Doctor Key Only
+            </span>
+          </div>
+
+          <form id="adminLoginForm">
+            <div class="form-field">
+              <label for="adminKey">Master Security Passcode *</label>
+              <input type="password" id="adminKey" name="key" class="form-input" placeholder="Enter master key (adminsecret)" required />
+              <p class="field-hint">Authorized developer access key: <code>adminsecret</code></p>
+            </div>
+
+            <button type="submit" class="btn-primary-action" style="background: linear-gradient(135deg, #1e3799 0%, #0c2461 100%);">
+              Authenticate & Open Command Center →
+            </button>
+          </form>
+        </div>
+
+        <!-- 2. LOGGED-IN COMMAND CENTER (After Login) -->
+        <div id="adminDashboardSection" style="display: none;">
+          
+          <div class="user-active-bar" style="background: rgba(30, 55, 153, 0.08); border-color: rgba(30, 55, 153, 0.25);">
+            <div class="user-details">
+              <h4>Active Medical Dispatch Console 🛡️</h4>
+              <p>Session: <strong>Authorized Doctor / Administrator</strong> | Complaints Filter: <strong>Last 24 Hours Active</strong></p>
+            </div>
+            <button id="logoutAdminBtn" class="nav-link-btn" style="background: rgba(255,0,0,0.1); color:#dc2626; border-color:rgba(255,0,0,0.3);">
+              Exit Admin Console
+            </button>
+          </div>
+
+          <!-- Live Metrics Row -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+            <div class="stat-chip">
+              <div class="stat-icon-wrapper stat-icon-blue">📋</div>
+              <div class="stat-info">
+                <h4>24h Total Cases</h4>
+                <p id="metricTotal">0</p>
+              </div>
+            </div>
+
+            <div class="stat-chip">
+              <div class="stat-icon-wrapper stat-icon-red">🚨</div>
+              <div class="stat-info">
+                <h4>Critical SOS / 108</h4>
+                <p id="metricEmergency" style="color: #dc2626;">0</p>
+              </div>
+            </div>
+
+            <div class="stat-chip">
+              <div class="stat-icon-wrapper stat-icon-green">✅</div>
+              <div class="stat-info">
+                <h4>Resolved Today</h4>
+                <p id="metricResolved" style="color: #059669;">0</p>
+              </div>
+            </div>
+
+            <div class="stat-chip">
+              <div class="stat-icon-wrapper stat-icon-purple">⏳</div>
+              <div class="stat-info">
+                <h4>Under Triage</h4>
+                <p id="metricPending" style="color: #6366f1;">0</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls: Filters & Search -->
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+            <div class="auth-switch-tabs" style="margin-bottom: 0; min-width: 320px;">
+              <button class="auth-tab-btn active" data-filter="all">All 24h Records</button>
+              <button class="auth-tab-btn" data-filter="Critical">🚨 Critical SOS</button>
+              <button class="auth-tab-btn" data-filter="Urgent">🟠 Urgent</button>
+              <button class="auth-tab-btn" data-filter="Normal">🟢 Normal</button>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <input type="text" id="searchFilter" class="form-input" placeholder="Search Reg No, Room, Symptoms..." style="width: 260px; padding: 0.55rem 0.95rem;" />
+              <button id="refreshAdminBtn" class="nav-link-btn" style="padding: 0.55rem 1rem;">
+                🔄 Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- Master Complaints Feed Table (Last 24h) -->
+          <div class="complaints-table-container">
+            <table class="campus-table" id="adminMasterTable">
+              <thead>
+                <tr>
+                  <th>Ticket</th>
+                  <th>Reg Number</th>
+                  <th>Priority</th>
+                  <th>Category</th>
+                  <th>Location & Live GPS</th>
+                  <th>Medical Description</th>
+                  <th>Triage Action</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody">
+                <tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">Loading active medical complaints...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand" style="display: flex; align-items: center; gap: 0.85rem;">
+          <svg style="width:36px; height:36px;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 14 C36 0 12 7 12 33 C12 55 50 88 50 88 C50 88 88 55 88 33 C88 7 64 0 50 14 Z" fill="#00a8ff" />
+            <path d="M44 26 H56 V36 H66 V48 H56 V58 H44 V48 H34 V36 H44 Z" fill="#ffffff" />
+          </svg>
+          <div>
+            <h4 style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800;">CampusCare Administration Console</h4>
+            <p style="font-size: 0.8rem; color: #94a3b8;">Confidential college emergency dispatch records</p>
+          </div>
+        </div>
+        <p style="font-size: 0.8rem; color: #94a3b8;">&copy; 2026 CampusCare. Automatic 24-hour compliance.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const ADMIN_KEY = 'adminsecret';
+    let adminToken = sessionStorage.getItem('campuscare_admin_token');
+    let allComplaints = [];
+    let activeFilter = 'all';
+
+    const loginSection = document.getElementById('adminLoginSection');
+    const dashSection = document.getElementById('adminDashboardSection');
+    const loginForm = document.getElementById('adminLoginForm');
+    const tableBody = document.getElementById('adminTableBody');
+    const searchInput = document.getElementById('searchFilter');
+
+    const updateAdminUI = () => {
+      if (adminToken) {
+        loginSection.style.display = 'none';
+        dashSection.style.display = 'block';
+        fetchComplaints();
+      } else {
+        loginSection.style.display = 'block';
+        dashSection.style.display = 'none';
+      }
+    };
+
+    // Admin Login
+    loginForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const key = loginForm.elements['key'].value;
+      if (key === ADMIN_KEY) {
+        adminToken = ADMIN_KEY;
+        sessionStorage.setItem('campuscare_admin_token', adminToken);
+        updateAdminUI();
+      } else {
+        alert('Invalid master key. Access denied.');
+      }
+    });
+
+    // Logout
+    document.getElementById('logoutAdminBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('campuscare_admin_token');
+      adminToken = null;
+      updateAdminUI();
+    });
+
+    // Fetch Complaints (24h Window)
+    async function fetchComplaints() {
+      try {
+        const res = await fetch('/api/admin/complaints', {
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        });
+        const data = await res.json();
+        if (res.ok && data.complaints) {
+          allComplaints = data.complaints;
+          renderAdminTable();
+          updateMetrics();
+        } else {
+          loadAdminLocalComplaints();
+        }
+      } catch (e) {
+        loadAdminLocalComplaints();
+      }
+    }
+
+    function loadAdminLocalComplaints() {
+      // Local fallback for direct file:/// mode (filter last 24h)
+      allComplaints = [];
+      const now = Date.now();
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k.startsWith('my_complaints_')) {
+          try {
+            const arr = JSON.parse(localStorage.getItem(k) || '[]');
+            arr.forEach(item => {
+              if ((now - new Date(item.timestamp).getTime()) <= 24 * 60 * 60 * 1000) {
+                allComplaints.push(item);
+              }
+            });
+          } catch(err){}
+        }
+      }
+      renderAdminTable();
+      updateMetrics();
+    }
+
+    function updateMetrics() {
+      document.getElementById('metricTotal').innerText = allComplaints.length;
+      document.getElementById('metricEmergency').innerText = allComplaints.filter(c => c.emergency == 1 || c.priority === 'Critical').length;
+      document.getElementById('metricResolved').innerText = allComplaints.filter(c => c.status === 'Resolved').length;
+      document.getElementById('metricPending').innerText = allComplaints.filter(c => c.status !== 'Resolved').length;
+    }
+
+    function renderAdminTable() {
+      const searchTerm = (searchInput.value || '').toLowerCase().trim();
+      let filtered = allComplaints;
+
+      if (activeFilter !== 'all') {
+        filtered = filtered.filter(c => c.priority === activeFilter || (activeFilter === 'Critical' && c.emergency == 1));
+      }
+
+      if (searchTerm) {
+        filtered = filtered.filter(c => 
+          (c.reg_num && c.reg_num.toLowerCase().includes(searchTerm)) ||
+          (c.description && c.description.toLowerCase().includes(searchTerm)) ||
+          (c.location && c.location.toLowerCase().includes(searchTerm)) ||
+          (c.category && c.category.toLowerCase().includes(searchTerm))
+        );
+      }
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">No active complaint records found in the last 24 hours.</td></tr>';
+        return;
+      }
+
+      tableBody.innerHTML = '';
+      filtered.forEach(c => {
+        const tr = document.createElement('tr');
+        const prio = c.priority || (c.emergency ? 'Critical' : 'Normal');
+        const prioBadge = prio === 'Critical' 
+          ? '<span class="badge-tag badge-critical">🔴 CRITICAL SOS</span>' 
+          : (prio === 'Urgent' 
+              ? '<span class="badge-tag badge-urgent">🟠 URGENT</span>' 
+              : '<span class="badge-tag badge-normal">🟢 NORMAL</span>');
+
+        const mapBtn = c.maps_link 
+          ? `<br/><a href="${c.maps_link}" target="_blank" class="map-pin-link" style="margin-top:4px;">📍 Open Live GPS Map</a>` 
+          : '';
+
+        tr.innerHTML = `
+          <td><strong>#${c.id}</strong></td>
+          <td><strong>${c.reg_num || 'Emergency Caller'}</strong></td>
+          <td>${prioBadge}</td>
+          <td>${c.category || 'General'}</td>
+          <td>📍 ${c.location || 'Campus'}${mapBtn}</td>
+          <td style="max-width: 260px; word-break: break-word;">${c.description}</td>
+          <td>
+            <select class="form-input" style="padding: 0.35rem 0.55rem; font-size: 0.8rem; width: auto;" onchange="updateCaseStatus(${c.id}, this.value)">
+              <option value="Under Review" ${c.status === 'Under Review' ? 'selected' : ''}>⏳ Under Review</option>
+              <option value="In Progress" ${c.status === 'In Progress' ? 'selected' : ''}>🩺 In Progress</option>
+              <option value="Doctor Dispatched" ${c.status === 'Doctor Dispatched' ? 'selected' : ''}>🚑 Doctor Dispatched</option>
+              <option value="Resolved" ${c.status === 'Resolved' ? 'selected' : ''}>✅ Resolved</option>
+            </select>
+          </td>
+          <td><small>${new Date(c.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}<br/>${new Date(c.timestamp).toLocaleDateString()}</small></td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    window.updateCaseStatus = async (id, newStatus) => {
+      const item = allComplaints.find(c => c.id === id);
+      if (item) item.status = newStatus;
+      updateMetrics();
+      try {
+        await fetch(`/api/admin/complaints/${id}/status`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${adminToken}`
+          },
+          body: JSON.stringify({ status: newStatus })
+        });
+      } catch (e) {}
+    };
+
+    document.querySelectorAll('.auth-switch-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.auth-switch-tabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.getAttribute('data-filter');
+        renderAdminTable();
+      });
+    });
+
+    searchInput.addEventListener('input', renderAdminTable);
+    document.getElementById('refreshAdminBtn').addEventListener('click', fetchComplaints);
+
+    updateAdminUI();
+  </script>
+</body>
+</html>

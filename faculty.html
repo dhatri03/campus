@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty Health Portal - CampusCare</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-container">
+        <a href="index.html" class="brand-section">
+          <img src="assets/brand_logo.svg" alt="CampusCare" class="brand-logo-img" />
+          <div class="brand-text-block">
+            <h1 class="site-title">Campus<span class="accent">Care</span></h1>
+            <span class="site-tagline">Faculty Portal</span>
+          </div>
+        </a>
+        <div class="header-actions">
+          <a href="index.html" class="btn-icon-secondary">← Back to Dashboard</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="portal-page-container">
+      
+      <!-- Top Portal Badge Banner -->
+      <div class="portal-auth-card card-faculty">
+        <div class="portal-header-banner">
+          <img src="assets/faculty_logo.svg" alt="Faculty Logo" class="portal-header-logo" />
+          <div>
+            <h1>Faculty & Staff Health Portal</h1>
+            <p>Confidential medical reporting, occupational wellness, and campus clinic checkup scheduling for teaching and non-teaching staff.</p>
+          </div>
+        </div>
+
+        <!-- AUTH SECTION -->
+        <div id="authSection">
+          <div class="auth-tabs">
+            <button class="tab-btn active" id="tabLoginBtn">Faculty Login</button>
+            <button class="tab-btn" id="tabRegisterBtn">New Faculty Registration</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="facultyLoginForm">
+            <div class="form-group">
+              <label for="loginEmail">Campus / Official Email *</label>
+              <input type="email" id="loginEmail" name="email" class="form-control" placeholder="e.g. professor.smith@college.edu" required />
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Numeric Password *</label>
+              <input type="password" id="loginPassword" name="password" class="form-control" placeholder="e.g. 567890" required pattern="[0-9]+" />
+              <p class="form-help-text">Please enter your numeric security passcode.</p>
+            </div>
+
+            <button type="submit" class="btn-submit" style="background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);">
+              Login to Faculty Portal
+            </button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="facultyRegisterForm" style="display: none;">
+            <div class="form-group">
+              <label for="regEmail">Official Campus Email *</label>
+              <input type="email" id="regEmail" name="email" class="form-control" placeholder="e.g. prof.smith@college.edu" required />
+            </div>
+
+            <div class="form-group">
+              <label for="regName">Full Name with Title *</label>
+              <input type="text" id="regName" name="name" class="form-control" placeholder="e.g. Dr. Robert Smith" required />
+            </div>
+
+            <div class="form-group">
+              <label for="regDept">Academic Department / Division</label>
+              <input type="text" id="regDept" name="department" class="form-control" placeholder="e.g. Computer Science / Dean's Office" />
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Set Numeric Password *</label>
+              <input type="password" id="regPassword" name="password" class="form-control" placeholder="e.g. 123456" required pattern="[0-9]+" />
+            </div>
+
+            <button type="submit" class="btn-submit" style="background: linear-gradient(135deg, #00a8ff 0%, #0066cc 100%);">
+              Register Faculty Account
+            </button>
+          </form>
+        </div>
+
+        <!-- LOGGED-IN FACULTY DASHBOARD -->
+        <div id="facultyDashboardSection" style="display: none;">
+          <div class="user-profile-panel" style="background: rgba(0, 180, 216, 0.08); border-color: rgba(0, 180, 216, 0.25);">
+            <div class="user-badge-details">
+              <h3>Welcome, <span id="facultyDisplayName">Faculty Member</span> 👋</h3>
+              <p>Email: <strong id="facultyDisplayEmail">---</strong> | Dept: <span id="facultyDisplayDept">Academic</span></p>
+            </div>
+            <button id="logoutFacultyBtn" class="btn-logout">Logout</button>
+          </div>
+
+          <!-- Submit Health Concern -->
+          <div style="margin-bottom: 2.5rem;">
+            <h2 style="font-family: var(--font-heading); font-size: 1.4rem; color: var(--navy-deep); margin-bottom: 1rem;">
+              📝 Submit Faculty Health Concern / Leave Advisory
+            </h2>
+            <form id="facultyComplaintForm">
+              <div class="form-group">
+                <label for="compCategory">Concern Type *</label>
+                <select id="compCategory" name="category" class="form-control" required>
+                  <option value="General Health / Chronic Illness">General Health / Chronic Illness</option>
+                  <option value="Workplace Ergonomics / Strain">Workplace Ergonomics / Strain</option>
+                  <option value="Medical Certificate / Leave Assistance">Medical Certificate / Leave Assistance</option>
+                  <option value="Emergency Prescription Request">Emergency Prescription Request</option>
+                  <option value="Campus Hygiene & Cleanliness">Campus Hygiene & Cleanliness</option>
+                  <option value="Other Medical Advisory">Other Medical Advisory</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="compLocation">Faculty Office / Department Location *</label>
+                <input type="text" id="compLocation" name="location" class="form-control" placeholder="e.g. Admin Block, Faculty Room 102" required />
+              </div>
+
+              <div class="form-group">
+                <label for="compDescription">Description of Health Issue or Assistance *</label>
+                <textarea id="compDescription" name="description" class="form-control" rows="4" placeholder="Detail your health concern, symptoms, or any special clinic assistance required..." required></textarea>
+              </div>
+
+              <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" id="compEmergency" name="emergency" value="1" style="width: 18px; height: 18px;" />
+                <label for="compEmergency" style="margin: 0; color: #dc2626; font-weight: 700; cursor: pointer;">
+                  Mark as High Priority / Urgent Triage
+                </label>
+              </div>
+
+              <button type="submit" class="btn-submit" style="background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);">
+                Submit Faculty Grievance
+              </button>
+            </form>
+          </div>
+
+          <!-- My Complaints List -->
+          <div>
+            <h2 style="font-family: var(--font-heading); font-size: 1.4rem; color: var(--navy-deep); margin-bottom: 0.5rem;">
+              📋 My Reported Health Records
+            </h2>
+            <div class="complaints-table-container">
+              <table class="campus-table" id="facultyComplaintsTable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="facultyComplaintsBody">
+                  <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No complaints submitted yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <img src="assets/brand_logo.svg" alt="CampusCare" />
+          <div class="footer-brand-text">
+            <h4>CampusCare Faculty Health Portal</h4>
+            <p>Occupational wellness & medical care for college faculty.</p>
+          </div>
+        </div>
+        <div class="footer-copyright">
+          <p>&copy; 2026 CampusCare. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Tab switching
+    const tabLoginBtn = document.getElementById('tabLoginBtn');
+    const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+    const loginForm = document.getElementById('facultyLoginForm');
+    const registerForm = document.getElementById('facultyRegisterForm');
+
+    tabLoginBtn.addEventListener('click', () => {
+      tabLoginBtn.classList.add('active');
+      tabRegisterBtn.classList.remove('active');
+      loginForm.style.display = 'block';
+      registerForm.style.display = 'none';
+    });
+
+    tabRegisterBtn.addEventListener('click', () => {
+      tabRegisterBtn.classList.add('active');
+      tabLoginBtn.classList.remove('active');
+      registerForm.style.display = 'block';
+      loginForm.style.display = 'none';
+    });
+
+    if (window.location.hash === '#register') {
+      tabRegisterBtn.click();
+    }
+
+    let currentFaculty = JSON.parse(sessionStorage.getItem('campuscare_faculty') || 'null');
+
+    const updateFacultyUI = () => {
+      const authSec = document.getElementById('authSection');
+      const dashSec = document.getElementById('facultyDashboardSection');
+      if (currentFaculty) {
+        authSec.style.display = 'none';
+        dashSec.style.display = 'block';
+        document.getElementById('facultyDisplayName').innerText = currentFaculty.name || 'Faculty Member';
+        document.getElementById('facultyDisplayEmail').innerText = currentFaculty.email;
+        document.getElementById('facultyDisplayDept').innerText = currentFaculty.department || 'Academic Staff';
+        loadFacultyComplaints();
+      } else {
+        authSec.style.display = 'block';
+        dashSec.style.display = 'none';
+      }
+    };
+
+    // Faculty Register
+    registerForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(registerForm));
+      try {
+        const res = await fetch('/api/faculty/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (res.ok && result.success) {
+          alert('🎉 Faculty account created successfully! Please log in.');
+          tabLoginBtn.click();
+          loginForm.elements['email'].value = data.email;
+        } else {
+          alert(result.error || 'Registration failed.');
+        }
+      } catch (err) {
+        alert('Server connection error.');
+      }
+    });
+
+    // Faculty Login
+    loginForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(loginForm));
+      try {
+        const res = await fetch('/api/faculty/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (res.ok && result.success) {
+          currentFaculty = result.faculty;
+          sessionStorage.setItem('campuscare_faculty', JSON.stringify(currentFaculty));
+          updateFacultyUI();
+        } else {
+          alert(result.error || 'Login failed.');
+        }
+      } catch (err) {
+        alert('Server connection error.');
+      }
+    });
+
+    // Logout
+    document.getElementById('logoutFacultyBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('campuscare_faculty');
+      currentFaculty = null;
+      updateFacultyUI();
+    });
+
+    // Submit Grievance
+    const complaintForm = document.getElementById('facultyComplaintForm');
+    complaintForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const formData = new FormData(complaintForm);
+      const payload = {
+        user_type: 'Faculty',
+        user_id: currentFaculty.id,
+        user_name: `${currentFaculty.name} (${currentFaculty.email})`,
+        category: formData.get('category'),
+        location: formData.get('location'),
+        description: formData.get('description'),
+        emergency: formData.get('emergency') ? 1 : 0
+      };
+
+      try {
+        const res = await fetch('/api/complaints/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (res.ok && result.success) {
+          alert('✅ Faculty grievance recorded! Case ID: #' + result.complaintId);
+          complaintForm.reset();
+          loadFacultyComplaints();
+        } else {
+          alert(result.error || 'Failed to submit grievance.');
+        }
+      } catch (err) {
+        alert('Error connecting to server.');
+      }
+    });
+
+    // Load Complaints
+    async function loadFacultyComplaints() {
+      if (!currentFaculty) return;
+      const tbody = document.getElementById('facultyComplaintsBody');
+      try {
+        const res = await fetch(`/api/complaints/user/Faculty/${currentFaculty.id}`);
+        const data = await res.json();
+        if (res.ok && data.complaints && data.complaints.length > 0) {
+          tbody.innerHTML = '';
+          data.complaints.forEach(c => {
+            const tr = document.createElement('tr');
+            const statusClass = c.status === 'Resolved' ? 'badge-resolved' : (c.emergency ? 'badge-emergency' : 'badge-standard');
+            tr.innerHTML = `
+              <td><strong>#${c.id}</strong></td>
+              <td>${c.category || 'General Health'}</td>
+              <td>${c.location || 'Campus Office'}</td>
+              <td>${c.description}</td>
+              <td><span class="badge-tag ${statusClass}">${c.status || 'Under Review'}</span></td>
+              <td><small>${new Date(c.timestamp).toLocaleDateString()}</small></td>
+            `;
+            tbody.appendChild(tr);
+          });
+        } else {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">No grievances filed yet.</td></tr>';
+        }
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--red-emergency);">Failed to load records.</td></tr>';
+      }
+    }
+
+    updateFacultyUI();
+  </script>
+</body>
+</html>

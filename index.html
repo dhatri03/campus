@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCare - Healthcare & Medical Grievance Portal</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Top Site Navigation Header with Large Brand Logo & Heart Mark (Inline SVG for 100% reliability) -->
+    <header class="site-header">
+      <div class="header-container">
+        
+        <!-- Large Brand Section -->
+        <a href="index.html" class="brand-section">
+          <!-- Inline Heart Mark SVG -->
+          <svg class="brand-icon-large" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hdrHeartBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00a8ff" />
+                <stop offset="100%" stop-color="#0066cc" />
+              </linearGradient>
+            </defs>
+            <path d="M50 14 C36 0 12 7 12 33 C12 55 50 88 50 88 C50 88 88 55 88 33 C88 7 64 0 50 14 Z" fill="url(#hdrHeartBlue)" />
+            <path d="M44 26 H56 V36 H66 V48 H56 V58 H44 V48 H34 V36 H44 Z" fill="#ffffff" />
+            <path d="M26 58 C33 74 67 74 74 58" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" />
+          </svg>
+          
+          <div class="brand-text-block">
+            <h1 class="site-title-large">Campus<span class="accent">Care</span></h1>
+            <span class="site-tagline-large">YOUR HEALTH, OUR PRIORITY</span>
+          </div>
+        </a>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <!-- Bright Red 108 Emergency Ambulance Light Button -->
+          <button id="header108Btn" class="btn-108-emergency" title="Immediate 108 Ambulance & Medical Rescue">
+            <!-- Inline 108 Siren SVG -->
+            <svg class="beacon-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="beaconGlow1" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff4d4d" />
+                  <stop offset="70%" stop-color="#d63031" />
+                  <stop offset="100%" stop-color="#8b0000" />
+                </radialGradient>
+              </defs>
+              <circle cx="50" cy="50" r="46" fill="url(#beaconGlow1)" />
+              <circle cx="50" cy="50" r="41" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="5,4" opacity="0.9" />
+              <!-- Medical Plus -->
+              <path d="M43 24 H57 V41 H74 V55 H57 V72 H43 V55 H26 V41 H43 Z" fill="#ffffff" />
+              <!-- 108 Badge -->
+              <rect x="30" y="76" width="40" height="15" rx="7.5" fill="#ffffff" />
+              <text x="50" y="87" font-family="'Impact', 'Arial Black', sans-serif" font-size="10" font-weight="900" fill="#d63031" text-anchor="middle" letter-spacing="1">108</text>
+            </svg>
+            <span>+ 108 EMERGENCY SOS</span>
+          </button>
+
+          <!-- Separate Admin Portal Link -->
+          <a href="admin.html" class="nav-link-btn" title="Restricted Admin & Medical Officer Login">
+            <span>🛡️ Admin Portal</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Emergency Requests Status Bar / Ticker -->
+    <div class="live-emergency-ticker">
+      <div class="ticker-content-feed" id="liveTickerFeed">
+        <span class="live-badge-flashing">● LIVE SOS STATUS</span>
+        <span id="tickerText">🚑 Campus 108 Ambulance: Standby at Main Gate | Medical Room: Block B Ground Floor (Ext: 911)</span>
+      </div>
+      <div style="font-size: 0.78rem; opacity: 0.9; white-space: nowrap;">
+        <span>⏱️ Complaints auto-refresh (24h retention)</span>
+      </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+      
+      <!-- Hero Welcome Header Card -->
+      <section class="hero-header-card">
+        <div class="hero-pill-badge">
+          <span>🏥 Central College Medical Grievance & Healthcare System</span>
+        </div>
+        <h2 class="hero-main-title">Welcome to <span class="grad">CampusCare</span></h2>
+        <p class="hero-subtitle-text">
+          A single unified medical portal for <strong>Students & Faculty</strong> to report illnesses, seek instant campus medical aid, share live GPS locations in danger, and consult our smart <strong>AI Health Assistant</strong>.
+        </p>
+      </section>
+
+      <!-- Main 2-Column Grid: Unified Portal (Left) & Conversational AI Doc (Right) -->
+      <div class="main-portal-grid">
+        
+        <!-- LEFT: UNIFIED HEALTHCARE PORTAL (Students & Faculty) -->
+        <section class="unified-portal-card" id="portalSection">
+          
+          <div class="card-title-header">
+            <!-- Inline Student/Faculty Health Portal SVG -->
+            <svg class="card-header-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="portalGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00a8ff" />
+                  <stop offset="100%" stop-color="#0066cc" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="46" fill="url(#portalGrad1)" />
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="4,4" opacity="0.7" />
+              <!-- Graduation Cap & Stethoscope Arc -->
+              <path d="M50 22 L74 32 L50 42 L26 32 Z" fill="#ffffff" />
+              <path d="M34 38 L34 50 C34 56 66 56 66 50 L66 38" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Medical Cross Badge -->
+              <circle cx="50" cy="68" r="14" fill="#ffffff" />
+              <path d="M47 59 H53 V65 H59 V71 H53 V77 H47 V71 H41 V65 H47 Z" fill="#0066cc" />
+            </svg>
+            <div>
+              <h3>Campus Health Portal</h3>
+              <p>For all Students & Faculty Members (Registration Number & Password only)</p>
+            </div>
+          </div>
+
+          <!-- 1. AUTHENTICATION SECTION (Before Login) -->
+          <div id="authContainer">
+            <div class="auth-switch-tabs">
+              <button class="auth-tab-btn active" id="tabLogin">Account Login</button>
+              <button class="auth-tab-btn" id="tabRegister">New Registration</button>
+            </div>
+
+            <!-- Login Form (Only 2 Fields: Reg No & Password) -->
+            <form id="loginForm">
+              <div class="form-field">
+                <label for="loginRegNum">Registration Number *</label>
+                <input type="text" id="loginRegNum" name="reg_num" class="form-input" placeholder="e.g. 2024101" required pattern="[0-9]+" />
+                <p class="field-hint">Enter your numeric Student or Faculty Registration ID.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="loginPassword">Numeric Password *</label>
+                <input type="password" id="loginPassword" name="password" class="form-input" placeholder="e.g. 123456" required pattern="[0-9]+" />
+                <p class="field-hint">Enter your numeric password.</p>
+              </div>
+
+              <button type="submit" class="btn-primary-action">
+                Login to CampusCare Portal →
+              </button>
+            </form>
+
+            <!-- Register Form (Only 2 Columns / Fields: Reg No & Password) -->
+            <form id="registerForm" style="display: none;">
+              <div class="form-field">
+                <label for="regNum">Registration Number *</label>
+                <input type="text" id="regNum" name="reg_num" class="form-input" placeholder="e.g. 2024101" required pattern="[0-9]+" />
+                <p class="field-hint">Your official college identification number (numbers only).</p>
+              </div>
+
+              <div class="form-field">
+                <label for="regPass">Set Password (Numbers Only) *</label>
+                <input type="password" id="regPass" name="password" class="form-input" placeholder="e.g. 123456" required pattern="[0-9]+" />
+                <p class="field-hint">Choose a secure numeric passcode for your account.</p>
+              </div>
+
+              <button type="submit" class="btn-primary-action" style="background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);">
+                Register Account (2 Steps) →
+              </button>
+            </form>
+          </div>
+
+          <!-- 2. LOGGED-IN COMPLAINT & GRIEVANCE BOX (After Login) -->
+          <div id="userPortalContainer" style="display: none;">
+            
+            <div class="user-active-bar">
+              <div class="user-details">
+                <h4>Logged in as: <span id="userRegDisplay">---</span></h4>
+                <div class="retention-badge">
+                  <span>⏱️ 24-Hour Active Window: Complaints remain visible for 24 hours</span>
+                </div>
+              </div>
+              <button id="logoutBtn" class="nav-link-btn" style="background: rgba(255,0,0,0.1); color: #dc2626; border-color: rgba(255,0,0,0.3);">
+                Logout
+              </button>
+            </div>
+
+            <!-- COMPLAINT BOX -->
+            <div style="margin-bottom: 2rem;">
+              <h4 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--navy-deep); margin-bottom: 0.75rem;">
+                📝 Submit Medical Grievance / Complaint
+              </h4>
+
+              <form id="complaintForm">
+                
+                <!-- 3-Tier Priority Selection (Critical = Red, Urgent = Orange, Normal = Green) -->
+                <div class="form-field">
+                  <label>Select Complaint Priority Level *</label>
+                  <div class="priority-selector-grid">
+                    <label class="priority-radio-label priority-critical" id="prioCriticalLabel">
+                      <input type="radio" name="priority" value="Critical" />
+                      <strong>🔴 Critical</strong>
+                      <span>Immediate SOS Aid</span>
+                    </label>
+
+                    <label class="priority-radio-label priority-urgent" id="prioUrgentLabel">
+                      <input type="radio" name="priority" value="Urgent" />
+                      <strong>🟠 Urgent</strong>
+                      <span>Priority Checkup</span>
+                    </label>
+
+                    <label class="priority-radio-label priority-normal checked-normal" id="prioNormalLabel">
+                      <input type="radio" name="priority" value="Normal" checked />
+                      <strong>🟢 Normal</strong>
+                      <span>General Grievance</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="compCategory">Medical Issue Category *</label>
+                  <select id="compCategory" name="category" class="form-input" required>
+                    <option value="Fever, Cold & Body Pain">Fever, Cold & Body Pain</option>
+                    <option value="Severe Headache / Migraine">Severe Headache / Migraine</option>
+                    <option value="Stomach Pain / Food Poisoning">Stomach Pain / Food Poisoning</option>
+                    <option value="Physical Injury / Sprain / Wound">Physical Injury / Sprain / Wound</option>
+                    <option value="Breathing Difficulty / Asthma">Breathing Difficulty / Asthma</option>
+                    <option value="Prescription / Medication Request">Prescription / Medication Request</option>
+                    <option value="Hostel Sanitation / Water Hygiene">Hostel Sanitation / Water Hygiene</option>
+                    <option value="Other Medical Concern">Other Medical Concern</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="compLocation">Hostel Room No. / Campus Department *</label>
+                  <input type="text" id="compLocation" name="location" class="form-input" placeholder="e.g. Block C, Room 204 or Physics Lab" required />
+                  
+                  <!-- Live GPS Location Share Button -->
+                  <button type="button" id="shareGpsBtn" class="btn-gps-location">
+                    <span>📍 Share My Immediate Live GPS Location</span>
+                  </button>
+                  <input type="hidden" id="gpsCoords" name="gps_coords" />
+                  <input type="hidden" id="mapsLink" name="maps_link" />
+                </div>
+
+                <div class="form-field">
+                  <label for="compDescription">Describe Health Issue / Symptoms *</label>
+                  <textarea id="compDescription" name="description" class="form-input" rows="3" placeholder="Explain your symptoms, duration, or any urgent help required by campus doctors..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary-action" id="submitComplaintBtn">
+                  Submit Health Complaint →
+                </button>
+              </form>
+            </div>
+
+            <!-- Active Complaints History (24-Hour Retention Only) -->
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <h4 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--navy-deep);">
+                  📋 My Active Complaints (Last 24 Hours)
+                </h4>
+                <small style="color: var(--text-muted);">Complaints expire after 24h</small>
+              </div>
+
+              <div class="complaints-table-container">
+                <table class="campus-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Category</th>
+                      <th>Priority</th>
+                      <th>Location</th>
+                      <th>Status</th>
+                      <th>Submitted</th>
+                    </tr>
+                  </thead>
+                  <tbody id="myComplaintsBody">
+                    <tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">No active complaints in the last 24 hours.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- RIGHT: CONVERSATIONAL AI HEALTH DOCTOR (ChatGPT / Claude / Gemini Style Interface) -->
+        <section class="ai-chat-card">
+          
+          <!-- AI Chat Header with Inline Robo Avatar -->
+          <div class="ai-chat-header">
+            <div class="ai-bot-identity">
+              <!-- Inline Robo Avatar SVG -->
+              <svg class="robo-avatar" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="roboGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00d2d3" />
+                    <stop offset="100%" stop-color="#01a3a4" />
+                  </linearGradient>
+                  <linearGradient id="roboScreen1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0c2461" />
+                    <stop offset="100%" stop-color="#1e3799" />
+                  </linearGradient>
+                </defs>
+                <line x1="50" y1="10" x2="50" y2="20" stroke="#00d2d3" stroke-width="3" stroke-linecap="round" />
+                <circle cx="50" cy="10" r="5" fill="#00d2d3" />
+                <rect x="18" y="20" width="64" height="56" rx="16" fill="url(#roboGrad1)" />
+                <rect x="11" y="38" width="7" height="20" rx="3.5" fill="#0c2461" />
+                <rect x="82" y="38" width="7" height="20" rx="3.5" fill="#0c2461" />
+                <rect x="24" y="27" width="52" height="42" rx="12" fill="url(#roboScreen1)" />
+                <circle cx="37" cy="44" r="6" fill="#00d2d3" />
+                <circle cx="35" cy="42" r="2" fill="#ffffff" />
+                <circle cx="63" cy="44" r="6" fill="#00d2d3" />
+                <circle cx="61" cy="42" r="2" fill="#ffffff" />
+                <path d="M40 56 Q50 64 60 56" fill="none" stroke="#00d2d3" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="50" cy="20" r="8" fill="#ffffff" />
+                <path d="M47.5 15 H52.5 V18.5 H56 V21.5 H52.5 V25 H47.5 V21.5 H44 V18.5 H47.5 Z" fill="#ff4757" />
+              </svg>
+
+              <div class="ai-bot-info">
+                <h3>CampusCare AI Doctor</h3>
+                <span class="ai-status-indicator">Online • Instant Medical Intelligence</span>
+              </div>
+            </div>
+            <button id="clearChatBtn" class="nav-link-btn" style="padding: 0.35rem 0.75rem; font-size: 0.78rem;">
+              🗑️ Clear
+            </button>
+          </div>
+
+          <!-- Quick Topic Pills Bar -->
+          <div class="ai-quick-pills-bar">
+            <button class="quick-pill-btn" data-query="I have a high fever, chills, and body ache">🌡️ High Fever</button>
+            <button class="quick-pill-btn" data-query="Severe throbbing headache and migraine">🤕 Migraine / Headache</button>
+            <button class="quick-pill-btn" data-query="Cold, dry cough, and sore throat">🤧 Cold & Cough</button>
+            <button class="quick-pill-btn" data-query="Stomach ache, burning acidity, and nausea">🤢 Stomach Pain</button>
+            <button class="quick-pill-btn" data-query="Sprained my ankle while playing sports">🩹 Sprained Ankle</button>
+            <button class="quick-pill-btn" data-query="Minor bleeding cut from kitchen knife">🩸 Minor Cut</button>
+          </div>
+
+          <!-- Chat Messages Container -->
+          <div class="ai-messages-container" id="aiMessagesContainer">
+            <!-- Initial AI Greeting Message -->
+            <div class="chat-msg assistant">
+              <div class="msg-avatar">🤖</div>
+              <div class="msg-bubble">
+                <h4>Hello! I am your CampusCare AI Medical Assistant 🩺</h4>
+                <p>
+                  I'm here to provide <strong>instant, intelligent medical guidance, safe home remedies, and first-aid instructions</strong> for mild health problems (like fever, headaches, sore throat, acidity, minor cuts, or sprains).
+                </p>
+                <p style="margin-top: 0.5rem; font-size: 0.84rem; color: #475569;">
+                  💡 <em>Type your symptoms or question below, or tap any quick topic pill above!</em>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <form id="aiChatForm" class="ai-chat-input-bar">
+            <input type="text" id="aiChatInput" placeholder="Ask AI Doctor (e.g. 'I have a fever and headache', 'How to treat a burn?')..." autocomplete="off" required />
+            <button type="submit" class="btn-ai-send" id="aiSendBtn">
+              <span>Send</span>
+              <span>➤</span>
+            </button>
+          </form>
+
+        </section>
+
+      </div>
+
+      <!-- Campus Medical Instructions & First Aid Protocol Section -->
+      <section class="medical-guidelines-section">
+        <div class="section-headline">
+          <h2>Campus Medical Instructions & First-Aid Protocols</h2>
+          <p>Essential guidance and procedures for student & faculty health emergencies</p>
+        </div>
+
+        <div class="instructions-grid">
+          
+          <div class="guideline-card">
+            <h4>🚨 1. When to Call 108 Emergency</h4>
+            <ul>
+              <li><strong>Unconsciousness:</strong> Immediate fainting or non-responsive individual.</li>
+              <li><strong>Severe Trauma:</strong> Deep bleeding wounds or visible bone fractures.</li>
+              <li><strong>Chest Pain / Breathing Crisis:</strong> Acute asthma or cardiac distress.</li>
+              <li>Use the <strong>+ 108 EMERGENCY SOS</strong> red beacon on top of this site.</li>
+            </ul>
+          </div>
+
+          <div class="guideline-card">
+            <h4>🩺 2. Campus Medical Room & OPD</h4>
+            <ul>
+              <li><strong>Location:</strong> Health Center, Block B, Ground Floor.</li>
+              <li><strong>General OPD Hours:</strong> Monday – Saturday: 8:00 AM – 8:00 PM.</li>
+              <li><strong>24/7 Emergency Ward:</strong> Always staffed with on-call doctor & nurse.</li>
+              <li><strong>Campus Helpline:</strong> Extension 911 / Direct: +1 800 CAMPUS-CARE.</li>
+            </ul>
+          </div>
+
+          <div class="guideline-card">
+            <h4>🩹 3. Basic First-Aid Protocol</h4>
+            <ul>
+              <li><strong>Fever (>100°F):</strong> Damp cloth sponging, ORS rehydration, Paracetamol 500mg.</li>
+              <li><strong>Bleeding Cuts:</strong> Press sterile gauze directly for 5 mins, clean with antiseptic.</li>
+              <li><strong>Ankle / Wrist Sprains:</strong> Follow <strong>R.I.C.E.</strong> (Rest, Ice, Compression, Elevation).</li>
+              <li><strong>Minor Burns:</strong> Hold under cool running water for 15 mins. No toothpaste.</li>
+            </ul>
+          </div>
+
+          <div class="guideline-card">
+            <h4>💊 4. Medicines & Leave Certificates</h4>
+            <ul>
+              <li>Free essential medicines available at the campus dispensary with Student/Faculty ID.</li>
+              <li>Official medical leave certificates must be logged via this portal for verification.</li>
+              <li>Submit a grievance in the portal if hostel sanitation or water quality is compromised.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating 108 Emergency Ambulance Light Button (Always visible on screen) -->
+    <button id="floating108Btn" class="floating-108-sos" title="108 Immediate Ambulance Rescue">
+      <svg style="width:32px; height:32px; flex-shrink:0;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" fill="#ffffff" />
+        <circle cx="50" cy="50" r="40" fill="#ff0000" />
+        <path d="M44 26 H56 V42 H72 V54 H56 V70 H44 V54 H28 V42 H44 Z" fill="#ffffff" />
+      </svg>
+      <span>108 EMERGENCY SOS</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand" style="display: flex; align-items: center; gap: 0.85rem;">
+          <svg style="width:40px; height:40px;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 14 C36 0 12 7 12 33 C12 55 50 88 50 88 C50 88 88 55 88 33 C88 7 64 0 50 14 Z" fill="#00a8ff" />
+            <path d="M44 26 H56 V36 H66 V48 H56 V58 H44 V48 H34 V36 H44 Z" fill="#ffffff" />
+          </svg>
+          <div>
+            <h4 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800;">CampusCare Health Network</h4>
+            <p style="font-size: 0.8rem; color: #94a3b8;">Unified Student & Faculty Medical Grievance Portal</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+          <a href="admin.html" style="color: #67e8f9; text-decoration: none; font-weight: 700; font-size: 0.88rem;">
+            🛡️ Admin Developer Portal
+          </a>
+          <p style="font-size: 0.8rem; color: #94a3b8;">
+            &copy; 2026 CampusCare. All complaints stored with 24-hour retention.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       POPUP MODALS
+       ========================================================================= -->
+
+  <!-- 1. Welcome Popup Modal (Appears when website is opened) -->
+  <dialog id="welcomeDialog" class="custom-popup-dialog">
+    <button class="dialog-close-x" id="closeWelcomeX" aria-label="Close">&times;</button>
+    <div style="text-align: center;">
+      
+      <!-- Inline Full Brand Logo in Modal -->
+      <svg style="width: 280px; height: 72px; margin: 0 auto 1rem; display: block;" viewBox="0 0 320 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="popHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00a8ff" />
+            <stop offset="100%" stop-color="#0066cc" />
+          </linearGradient>
+        </defs>
+        <g transform="translate(8, 8)">
+          <path d="M35 10 C25 0 8 5 8 23 C8 38 35 60 35 60 C35 60 62 38 62 23 C62 5 45 0 35 10 Z" fill="url(#popHeartGrad)" />
+          <path d="M31 18 H39 V25 H46 V33 H39 V40 H31 V33 H24 V25 H31 Z" fill="#ffffff" />
+          <path d="M18 40 C23 51 47 51 52 40" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+        <text x="82" y="38" font-family="'Outfit', 'Plus Jakarta Sans', sans-serif" font-size="34" font-weight="900" letter-spacing="-0.5px" fill="#0c2461">Campus<tspan fill="#0084d1">Care</tspan></text>
+        <path d="M82 48 L170 48 L176 38 L182 58 L188 42 L193 52 L198 48 L280 48" fill="none" stroke="#00a8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="84" y="64" font-family="'Outfit', 'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="800" fill="#475569" letter-spacing="2.5">YOUR HEALTH, OUR PRIORITY</text>
+      </svg>
+
+      <h2 style="font-family: var(--font-heading); font-size: 2.1rem; font-weight: 900; color: var(--navy-deep); margin-bottom: 0.35rem;">
+        Welcome to <span style="color: #0066cc;">CampusCare</span>
+      </h2>
+      <p style="color: var(--text-secondary); font-size: 1rem; margin-bottom: 1.75rem;">
+        Your Unified Healthcare & Medical Grievance Portal for Students & Faculty.
+      </p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 2rem; text-align: left;">
+        <div style="background: rgba(0, 168, 255, 0.08); padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid rgba(0, 168, 255, 0.2); font-size: 0.86rem; font-weight: 700; color: var(--navy-deep);">
+          🚨 <strong>108 Emergency:</strong> Instant ambulance aid without login.
+        </div>
+        <div style="background: rgba(0, 168, 255, 0.08); padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid rgba(0, 168, 255, 0.2); font-size: 0.86rem; font-weight: 700; color: var(--navy-deep);">
+          📍 <strong>Live GPS:</strong> Share exact location for immediate rescue.
+        </div>
+        <div style="background: rgba(0, 168, 255, 0.08); padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid rgba(0, 168, 255, 0.2); font-size: 0.86rem; font-weight: 700; color: var(--navy-deep);">
+          🤖 <strong>AI Health Doc:</strong> Instant guidance for fever, headache & cold.
+        </div>
+        <div style="background: rgba(0, 168, 255, 0.08); padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid rgba(0, 168, 255, 0.2); font-size: 0.86rem; font-weight: 700; color: var(--navy-deep);">
+          ⏱️ <strong>24-Hour Active:</strong> Complaints refresh every 24 hours.
+        </div>
+      </div>
+
+      <button id="closeWelcomeBtn" class="btn-primary-action" style="padding: 1rem 2rem; font-size: 1.1rem;">
+        Enter CampusCare Portal →
+      </button>
+    </div>
+  </dialog>
+
+  <!-- 2. 108 Emergency Ambulance Light Complaint Modal (No Login Needed) -->
+  <dialog id="emergency108Dialog" class="custom-popup-dialog" style="border-top: 6px solid #ff0000;">
+    <button class="dialog-close-x" id="close108X" aria-label="Close">&times;</button>
+    <div>
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <!-- Inline 108 Modal Siren SVG -->
+        <svg style="width: 72px; height: 72px; margin: 0 auto 0.5rem; display: block; animation: ambulance-light-flash 1.2s infinite alternate;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" fill="#ff0000" />
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="5,4" />
+          <path d="M43 24 H57 V41 H74 V55 H57 V72 H43 V55 H26 V41 H43 Z" fill="#ffffff" />
+          <rect x="30" y="76" width="40" height="15" rx="7.5" fill="#ffffff" />
+          <text x="50" y="87" font-family="'Impact', 'Arial Black', sans-serif" font-size="10" font-weight="900" fill="#d63031" text-anchor="middle" letter-spacing="1">108</text>
+        </svg>
+
+        <h2 style="font-family: var(--font-heading); font-size: 1.85rem; font-weight: 900; color: #dc2626;">
+          + 108 EMERGENCY SOS RESCUE
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">
+          No registration or login needed. Dispatching this alert notifies on-campus doctors and first-responders immediately.
+        </p>
+      </div>
+
+      <form id="emergency108Form">
+        <div class="form-field">
+          <label for="emerLocation">Exact Campus Location / Room No. *</label>
+          <input type="text" id="emerLocation" name="location" class="form-input" placeholder="e.g. Block B 3rd Floor / Main Canteen / Library" required />
+          
+          <button type="button" id="shareEmerGpsBtn" class="btn-gps-location" style="background: rgba(255, 0, 0, 0.1); border-color: #ff0000; color: #dc2626;">
+            <span>📍 Auto-Attach My Current GPS Coordinates</span>
+          </button>
+          <input type="hidden" id="emerGpsCoords" name="gps_coords" />
+          <input type="hidden" id="emerMapsLink" name="maps_link" />
+        </div>
+
+        <div class="form-field">
+          <label for="emerContact">Caller Phone / Contact (Optional)</label>
+          <input type="text" id="emerContact" name="contact" class="form-input" placeholder="e.g. 9876543210 (so rescue team can call back)" />
+        </div>
+
+        <div class="form-field">
+          <label for="emerDescription">Emergency Medical Details *</label>
+          <textarea id="emerDescription" name="description" class="form-input" rows="3" placeholder="Describe critical condition (e.g. unconscious student, severe bleeding, breathing seizure)..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-108-emergency" style="width: 100%; justify-content: center; padding: 1rem; border-radius: var(--radius-md); font-size: 1.1rem; margin-top: 0.5rem;">
+          🚨 DISPATCH 108 AMBULANCE NOW
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Frontend Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Health Portal - CampusCare</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-container">
+        <a href="index.html" class="brand-section">
+          <img src="assets/brand_logo.svg" alt="CampusCare" class="brand-logo-img" />
+          <div class="brand-text-block">
+            <h1 class="site-title">Campus<span class="accent">Care</span></h1>
+            <span class="site-tagline">Student Portal</span>
+          </div>
+        </a>
+        <div class="header-actions">
+          <a href="index.html" class="btn-icon-secondary">← Back to Dashboard</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="portal-page-container">
+      
+      <!-- Top Portal Badge Banner -->
+      <div class="portal-auth-card">
+        <div class="portal-header-banner">
+          <img src="assets/student_logo.svg" alt="Student Logo" class="portal-header-logo" />
+          <div>
+            <h1>Student Healthcare Portal</h1>
+            <p>Access campus health dispensary services, submit illness complaints, and view diagnosis updates.</p>
+          </div>
+        </div>
+
+        <!-- AUTH SECTION (When not logged in) -->
+        <div id="authSection">
+          <div class="auth-tabs">
+            <button class="tab-btn active" id="tabLoginBtn">Student Login</button>
+            <button class="tab-btn" id="tabRegisterBtn">New Student Registration</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="studentLoginForm">
+            <div class="form-group">
+              <label for="loginRegNum">Registration Number (Numbers only) *</label>
+              <input type="text" id="loginRegNum" name="reg_num" class="form-control" placeholder="e.g. 20241001" required pattern="[0-9]+" />
+              <p class="form-help-text">Enter your official college registration number.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Password (Numbers only) *</label>
+              <input type="password" id="loginPassword" name="password" class="form-control" placeholder="e.g. 123456" required pattern="[0-9]+" />
+              <p class="form-help-text">Password must contain numbers only as per campus policy.</p>
+            </div>
+
+            <button type="submit" class="btn-submit">Login to Student Portal</button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="studentRegisterForm" style="display: none;">
+            <div class="form-group">
+              <label for="regNum">Registration Number (Numbers only) *</label>
+              <input type="text" id="regNum" name="reg_num" class="form-control" placeholder="e.g. 20241001" required pattern="[0-9]+" />
+            </div>
+
+            <div class="form-group">
+              <label for="regName">Full Student Name *</label>
+              <input type="text" id="regName" name="name" class="form-control" placeholder="e.g. Alex Johnson" required />
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">College / Personal Email</label>
+              <input type="email" id="regEmail" name="email" class="form-control" placeholder="e.g. alex@campus.edu" />
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Set Password (Numbers only) *</label>
+              <input type="password" id="regPassword" name="password" class="form-control" placeholder="e.g. 987654" required pattern="[0-9]+" />
+            </div>
+
+            <button type="submit" class="btn-submit" style="background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);">
+              Create Student Account
+            </button>
+          </form>
+        </div>
+
+        <!-- LOGGED-IN STUDENT DASHBOARD -->
+        <div id="studentDashboardSection" style="display: none;">
+          <div class="user-profile-panel">
+            <div class="user-badge-details">
+              <h3>Hello, <span id="studentDisplayName">Student</span> 👋</h3>
+              <p>Registration No: <strong id="studentDisplayReg">---</strong> | College Health Status: Active</p>
+            </div>
+            <button id="logoutStudentBtn" class="btn-logout">Logout</button>
+          </div>
+
+          <!-- Submit Health Complaint -->
+          <div style="margin-bottom: 2.5rem;">
+            <h2 style="font-family: var(--font-heading); font-size: 1.4rem; color: var(--navy-deep); margin-bottom: 1rem;">
+              📝 File a Medical Grievance / Complaint
+            </h2>
+            <form id="studentComplaintForm">
+              <div class="form-group">
+                <label for="compCategory">Medical Issue Category *</label>
+                <select id="compCategory" name="category" class="form-control" required>
+                  <option value="Fever, Cold & Flu">Fever, Cold & Flu</option>
+                  <option value="Physical Injury / Sprain">Physical Injury / Sprain</option>
+                  <option value="Stomach Ache / Food Poisoning">Stomach Ache / Food Poisoning</option>
+                  <option value="Prescription Refill / Medicines">Prescription Refill / Medicines</option>
+                  <option value="Mental Health & Stress Support">Mental Health & Stress Support</option>
+                  <option value="Hostel Sanitation Issue">Hostel Sanitation / Hygiene</option>
+                  <option value="Other Medical Concern">Other Medical Concern</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="compLocation">Hostel Room / Campus Location *</label>
+                <input type="text" id="compLocation" name="location" class="form-control" placeholder="e.g. Hostel Block B, Room 214" required />
+              </div>
+
+              <div class="form-group">
+                <label for="compDescription">Detailed Health Symptoms & Assistance Needed *</label>
+                <textarea id="compDescription" name="description" class="form-control" rows="4" placeholder="Please describe symptoms, when they started, and if you need doctor visit or medicines..." required></textarea>
+              </div>
+
+              <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" id="compEmergency" name="emergency" value="1" style="width: 18px; height: 18px;" />
+                <label for="compEmergency" style="margin: 0; color: #dc2626; font-weight: 700; cursor: pointer;">
+                  Mark as High Priority / Urgent Triage
+                </label>
+              </div>
+
+              <button type="submit" class="btn-submit">Submit Medical Grievance</button>
+            </form>
+          </div>
+
+          <!-- My Complaints List -->
+          <div>
+            <h2 style="font-family: var(--font-heading); font-size: 1.4rem; color: var(--navy-deep); margin-bottom: 0.5rem;">
+              📋 My Reported Grievances History
+            </h2>
+            <div class="complaints-table-container">
+              <table class="campus-table" id="studentComplaintsTable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="studentComplaintsBody">
+                  <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No complaints submitted yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <img src="assets/brand_logo.svg" alt="CampusCare" />
+          <div class="footer-brand-text">
+            <h4>CampusCare Student Health Portal</h4>
+            <p>Direct medical dispensary coordination for all college students.</p>
+          </div>
+        </div>
+        <div class="footer-copyright">
+          <p>&copy; 2026 CampusCare. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Tab switching
+    const tabLoginBtn = document.getElementById('tabLoginBtn');
+    const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+    const loginForm = document.getElementById('studentLoginForm');
+    const registerForm = document.getElementById('studentRegisterForm');
+
+    tabLoginBtn.addEventListener('click', () => {
+      tabLoginBtn.classList.add('active');
+      tabRegisterBtn.classList.remove('active');
+      loginForm.style.display = 'block';
+      registerForm.style.display = 'none';
+    });
+
+    tabRegisterBtn.addEventListener('click', () => {
+      tabRegisterBtn.classList.add('active');
+      tabLoginBtn.classList.remove('active');
+      registerForm.style.display = 'block';
+      loginForm.style.display = 'none';
+    });
+
+    // Check hash for #register
+    if (window.location.hash === '#register') {
+      tabRegisterBtn.click();
+    }
+
+    let currentStudent = JSON.parse(sessionStorage.getItem('campuscare_student') || 'null');
+
+    const updateStudentUI = () => {
+      const authSec = document.getElementById('authSection');
+      const dashSec = document.getElementById('studentDashboardSection');
+      if (currentStudent) {
+        authSec.style.display = 'none';
+        dashSec.style.display = 'block';
+        document.getElementById('studentDisplayName').innerText = currentStudent.name || 'Student';
+        document.getElementById('studentDisplayReg').innerText = currentStudent.reg_num;
+        loadStudentComplaints();
+      } else {
+        authSec.style.display = 'block';
+        dashSec.style.display = 'none';
+      }
+    };
+
+    // Student Register
+    registerForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(registerForm));
+      try {
+        const res = await fetch('/api/student/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (res.ok && result.success) {
+          alert('🎉 Registration successful! Please log in with your credentials.');
+          tabLoginBtn.click();
+          loginForm.elements['reg_num'].value = data.reg_num;
+        } else {
+          alert(result.error || 'Registration failed.');
+        }
+      } catch (err) {
+        alert('Server connection error.');
+      }
+    });
+
+    // Student Login
+    loginForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(loginForm));
+      try {
+        const res = await fetch('/api/student/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (res.ok && result.success) {
+          currentStudent = result.student;
+          sessionStorage.setItem('campuscare_student', JSON.stringify(currentStudent));
+          updateStudentUI();
+        } else {
+          alert(result.error || 'Login failed.');
+        }
+      } catch (err) {
+        alert('Server connection error.');
+      }
+    });
+
+    // Logout
+    document.getElementById('logoutStudentBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('campuscare_student');
+      currentStudent = null;
+      updateStudentUI();
+    });
+
+    // Submit Grievance
+    const complaintForm = document.getElementById('studentComplaintForm');
+    complaintForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const formData = new FormData(complaintForm);
+      const payload = {
+        user_type: 'Student',
+        user_id: currentStudent.id,
+        user_name: `${currentStudent.name} (Reg: ${currentStudent.reg_num})`,
+        category: formData.get('category'),
+        location: formData.get('location'),
+        description: formData.get('description'),
+        emergency: formData.get('emergency') ? 1 : 0
+      };
+
+      try {
+        const res = await fetch('/api/complaints/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (res.ok && result.success) {
+          alert('✅ Grievance submitted successfully! Case ID: #' + result.complaintId);
+          complaintForm.reset();
+          loadStudentComplaints();
+        } else {
+          alert(result.error || 'Failed to submit grievance.');
+        }
+      } catch (err) {
+        alert('Error connecting to server.');
+      }
+    });
+
+    // Load Complaints
+    async function loadStudentComplaints() {
+      if (!currentStudent) return;
+      const tbody = document.getElementById('studentComplaintsBody');
+      try {
+        const res = await fetch(`/api/complaints/user/Student/${currentStudent.id}`);
+        const data = await res.json();
+        if (res.ok && data.complaints && data.complaints.length > 0) {
+          tbody.innerHTML = '';
+          data.complaints.forEach(c => {
+            const tr = document.createElement('tr');
+            const statusClass = c.status === 'Resolved' ? 'badge-resolved' : (c.emergency ? 'badge-emergency' : 'badge-standard');
+            tr.innerHTML = `
+              <td><strong>#${c.id}</strong></td>
+              <td>${c.category || 'General Health'}</td>
+              <td>${c.location || 'Campus'}</td>
+              <td>${c.description}</td>
+              <td><span class="badge-tag ${statusClass}">${c.status || 'Under Review'}</span></td>
+              <td><small>${new Date(c.timestamp).toLocaleDateString()}</small></td>
+            `;
+            tbody.appendChild(tr);
+          });
+        } else {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">No grievances filed yet.</td></tr>';
+        }
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--red-emergency);">Failed to load complaint records.</td></tr>';
+      }
+    }
+
+    // Init UI
+    updateStudentUI();
+  </script>
+</body>
+</html>
